@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeiKien Dental | Klinik Pergigian Tee &amp; Teecare</title>
+    
+    <!-- Google Fonts: Manrope for an elegant, clean sans-serif look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Manrope', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#e9eae6',       // Muted sage/greyish background
+                            text: '#29302b',     // Dark charcoal body text
+                            accent: '#cb4d3d',   // Burnt orange / terracotta
+                            muted: '#767a77',    // Muted text for labels
+                            panel: '#dfdcd5',    // Slightly darker panel color for contrast
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Scrollbar hiding for minimal look */
+        html {
+            background-color: #e9eae6;
+        }
+        body {
+            background-color: transparent;
+            color: #29302b;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Fullscreen Frosted Glass Background Layer */
+        #frosted-bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        #frosted-bg-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transform: scale(1.04);
+            filter: blur(7px) saturate(1.08) brightness(1.02);
+            will-change: transform;
+        }
+        #frosted-bg-glass {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                circle at 50% 22%,
+                rgba(248, 249, 246, 0.45) 0%,
+                rgba(233, 234, 230, 0.55) 55%,
+                rgba(223, 220, 213, 0.64) 100%
+            );
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        /* Initial Loading Screen: Brand Orange background with Normal Page Background text */
+        #loading-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background-color: #cb4d3d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+            will-change: transform;
+        }
+        #loading-screen.slide-up {
+            transform: translateY(-100%);
+            pointer-events: none;
+        }
+
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        ::selection {
+            background-color: #cb4d3d;
+            color: white;
+        }
+
+        /* =====================================================================
+           U-SHAPED ARC CAROUSEL STAGE & CARDS (RESPONSIVE MOBILE -> DESKTOP)
+           ===================================================================== */
+        .orbit-stage {
+            position: relative;
+            width: 100%;
+            height: 365px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: pan-y;
+        }
+        @media (min-width: 480px) {
+            .orbit-stage {
+                height: 410px;
+            }
+        }
+        @media (min-width: 768px) {
+            .orbit-stage {
+                height: 465px;
+            }
+        }
+        @media (min-width: 1024px) {
+            .orbit-stage {
+                height: 515px;
+            }
+        }
+
+        .orbit-card {
+            position: absolute;
+            width: 205px;
+            height: 300px;
+            border-radius: 1.65rem;
+            border: 3px solid rgba(255, 255, 255, 0.94);
+            background-color: #242d28;
+            overflow: hidden;
+            box-shadow: 0 22px 44px -12px rgba(24, 30, 26, 0.30), 0 8px 18px -6px rgba(24, 30, 26, 0.16);
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.50s ease,
+                        box-shadow 0.45s ease,
+                        border-color 0.35s ease;
+            will-change: transform, opacity;
+            user-select: none;
+        }
+        @media (min-width: 480px) {
+            .orbit-card {
+                width: 232px;
+                height: 340px;
+                border-radius: 1.85rem;
+            }
+        }
+        @media (min-width: 768px) {
+            .orbit-card {
+                width: 268px;
+                height: 388px;
+                border-radius: 2rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .orbit-card {
+                width: 296px;
+                height: 425px;
+            }
+        }
+
+        /* Atmospheric scrim for crisp white typography & frosted glass controls */
+        .editorial-card-scrim {
+            background: linear-gradient(
+                to top,
+                rgba(16, 20, 18, 0.92) 0%,
+                rgba(16, 20, 18, 0.62) 40%,
+                rgba(16, 20, 18, 0.12) 70%,
+                rgba(16, 20, 18, 0.24) 100%
+            );
+        }
+
+        /* Page Transition Animation */
+        .page-view {
+            animation: pageFadeIn 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Interactive Before/After Slider Styles */
+        .slider-container {
+            --position: 50%;
+        }
+        .image-before {
+            clip-path: polygon(0 0, var(--position) 0, var(--position) 100%, 0 100%);
+        }
+        .slider-line {
+            left: var(--position);
+        }
+        .slider-button {
+            left: var(--position);
+        }
+        input[type="range"].image-slider {
+            opacity: 0;
+            cursor: ew-resize;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen pt-20 overflow-hidden">
+
+    <!-- Fullscreen Slightly Blurred Background Image with Frosted Glass Veil -->
+    <div id="frosted-bg-layer" aria-hidden="true">
+        <img id="frosted-bg-image"
+             src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1920&auto=format&fit=crop"
+             onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/d5dbd3/e9eae6?text=WeiKien+Dental';"
+             alt="">
+        <div id="frosted-bg-glass"></div>
+    </div>
+
+    <!-- Initial Multilingual Loading Screen (Orange Background + Normal Background Color Text) -->
+    <div id="loading-screen" aria-live="polite">
+        <div id="loading-text" class="text-3xl md:text-5xl font-medium tracking-tight text-[#e9eae6] select-none px-6 text-center">
+            Welcome.
+        </div>
+    </div>
+
+    <!-- Fixed Top Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 h-20 bg-[#e9eae6]/75 backdrop-blur-xl z-50 border-b border-white/60 shadow-[0_4px_24px_rgba(41,48,43,0.05)] transition-all duration-300 px-6 lg:px-12 flex items-center justify-between">
+        <!-- Logo Section -->
+        <button type="button" data-route="home" class="route-btn flex items-center gap-3 group text-left">
+            <div class="w-10 h-10 rounded-full border border-black/20 flex items-center justify-center shrink-0 bg-white/50 group-hover:border-brand-accent transition-colors">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-brand-text group-hover:text-brand-accent transition-colors">
+                    <path d="M17 4c2.2 0 4 1.8 4 4v3.5c0 3-1.5 6-3.5 8L16 21h-2l-1-4.5c0-.8-.7-1.5-1.5-1.5h-.1c-.8 0-1.5.7-1.5 1.5L9 21H7l-1.5-1.5C3.5 17.5 2 14.5 2 11.5V8c0-2.2 1.8-4 4-4 1.7 0 3.2 1.1 3.8 2.7.2.5 1 .5 1.2 0C11.8 5.1 13.3 4 17 4z"/>
+                </svg>
+            </div>
+            <div>
+                <div class="text-xl font-semibold tracking-tight text-brand-text group-hover:text-brand-accent transition-colors">WeiKien<span class="text-brand-accent">.</span></div>
+            </div>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7 lg:gap-8">
+            <button type="button" data-route="home" class="nav-link route-btn text-sm font-semibold text-brand-accent border-b-2 border-brand-accent pb-1 transition-colors">Overview</button>
+            <button type="button" data-route="about" class="nav-link route-btn text-sm font-semibold text-brand-muted hover:text-brand-text border-b-2 border-transparent pb-1 transition-colors">About us</button>
+            <button type="button" data-route="treatments" class="nav-link route-btn text-sm font-semibold text-brand-muted hover:text-brand-text border-b-2 border-transparent pb-1 transition-colors">Treatments</button>
+            <button type="button" data-route="locations" class="nav-link route-btn text-sm font-semibold text-brand-muted hover:text-brand-text border-b-2 border-transparent pb-1 transition-colors">Clinic Locations</button>
+            <button type="button" data-route="ratings" class="nav-link route-btn text-sm font-semibold text-brand-muted hover:text-brand-text border-b-2 border-transparent pb-1 transition-colors">Ratings</button>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden text-brand-text p-2 -mr-2">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+    </header>
+
+    <!-- Mobile Navigation Menu (Hidden by default) -->
+    <div id="mobile-menu" class="fixed inset-0 bg-[#e9eae6]/85 backdrop-blur-2xl z-40 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden pt-24 px-8 flex flex-col">
+        <nav class="flex flex-col gap-6 text-2xl font-medium mt-8 items-start">
+            <button type="button" data-route="home" class="nav-link mobile-link route-btn text-brand-accent transition-colors">Overview</button>
+            <button type="button" data-route="about" class="nav-link mobile-link route-btn text-brand-muted transition-colors">About us</button>
+            <button type="button" data-route="treatments" class="nav-link mobile-link route-btn text-brand-muted transition-colors">Treatments</button>
+            <button type="button" data-route="locations" class="nav-link mobile-link route-btn text-brand-muted transition-colors">Clinic Locations</button>
+            <button type="button" data-route="ratings" class="nav-link mobile-link route-btn text-brand-muted transition-colors">Ratings</button>
+        </nav>
+        <div class="mt-auto mb-12 text-[10px] tracking-[0.2em] text-brand-muted font-semibold uppercase">
+            Good care.<br>Something to smile about.
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="relative z-10 flex-1 w-full max-w-[1280px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 overflow-x-hidden">
+
+        <!-- =====================================================================
+             VIEW 0: HOME OVERVIEW (CENTERED HERO + U-SHAPED 3-CARD ARC LAYOUT)
+             ===================================================================== -->
+        <div id="view-home" class="page-view min-h-[calc(100vh-5rem)] flex flex-col justify-between pt-6 sm:pt-8 md:pt-10 pb-8 sm:pb-10 md:pb-12 mb-12">
+            
+            <!-- Centered Hero Headline & Subtitle (Matching Reference Layout Principle) -->
+            <div class="text-center max-w-2xl mx-auto px-2 relative z-30">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-medium tracking-tight text-brand-text leading-[1.12] mb-3 sm:mb-4">
+                    Personalized Care,<br>
+                    <span class="text-brand-accent">a little brighter.</span>
+                </h1>
+                <p class="text-xs sm:text-sm md:text-[15px] text-[#4b514d] font-normal max-w-lg mx-auto leading-relaxed">
+                    A fresh start for your natural smile. Rotate through our chapters below and click any card to explore Klinik Pergigian Tee &amp; Teecare in detail.
+                </p>
+            </div>
+
+            <!-- Interactive U-Shaped Arc Stage & Bottom Corner Pill Controls -->
+            <section aria-label="Explore WeiKien Chapters" class="relative w-full flex-1 flex flex-col justify-center mt-2 sm:mt-3">
+                
+                <!-- 3-Card Arc Stage -->
+                <div id="orbit-stage" class="orbit-stage">
+                    
+                    <!-- Curved Dash-Dot Smile Connector Line (SVG) -->
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none z-[8]" viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true">
+                        <path id="arc-connector-path"
+                              d="M 155 215 Q 500 390 845 215"
+                              fill="none"
+                              stroke="rgba(41, 48, 43, 0.34)"
+                              stroke-width="2.2"
+                              stroke-linecap="round"
+                              stroke-dasharray="18 8 3 8" />
+                    </svg>
+
+                    <!-- CARD 1: ABOUT US -->
+                    <article data-card-index="0" data-target-route="about" class="orbit-card group cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=900&auto=format&fit=crop"
+                             onerror="this.onerror=null;this.src='https://placehold.co/680x980/314238/e9eae6?text=About+WeiKien';"
+                             alt="About Klinik Pergigian Tee & Teecare"
+                             class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none">
+                        <div class="editorial-card-scrim absolute inset-0 pointer-events-none"></div>
+
+                        <!-- Top Bar: Centered Mini Dots + Top-Right Frosted Glass Badge -->
+                        <div class="relative z-10 flex items-center justify-center pt-4 sm:pt-5 px-4 sm:px-5">
+                            <div class="flex items-center gap-1.5" aria-hidden="true">
+                                <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+                            </div>
+                            <div class="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white shadow-sm">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                            </div>
+                        </div>
+
+                        <!-- Centered Lower-Third Content & Frosted Pill CTA -->
+                        <div class="relative z-10 h-[calc(100%-2.75rem)] sm:h-[calc(100%-3.25rem)] flex flex-col items-center justify-end text-center px-4 sm:px-6 pb-5 sm:pb-7">
+                            <h2 class="text-lg sm:text-xl md:text-2xl font-normal tracking-tight text-white leading-tight mb-1.5 sm:mb-2">
+                                About WeiKien
+                            </h2>
+                            <p class="text-[11px] sm:text-xs text-white/75 font-light leading-relaxed max-w-[220px] mb-4 sm:mb-5">
+                                Over 24 years of genuine, patient-first dental care in Puchong &amp; Seri Kembangan.
+                            </p>
+                            <span class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full bg-white/15 group-hover:bg-white/25 backdrop-blur-md border border-white/35 text-white text-[11px] sm:text-xs font-normal tracking-wide transition-all duration-300 shadow-lg">
+                                <span>Read our story</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- CARD 2: TREATMENTS -->
+                    <article data-card-index="1" data-target-route="treatments" class="orbit-card group cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=900&auto=format&fit=crop"
+                             onerror="this.onerror=null;this.src='https://placehold.co/680x980/283830/e9eae6?text=Treatments';"
+                             alt="Personalized Dental Treatments"
+                             class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none">
+                        <div class="editorial-card-scrim absolute inset-0 pointer-events-none"></div>
+
+                        <!-- Top Bar -->
+                        <div class="relative z-10 flex items-center justify-center pt-4 sm:pt-5 px-4 sm:px-5">
+                            <div class="flex items-center gap-1.5" aria-hidden="true">
+                                <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+                            </div>
+                            <div class="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white shadow-sm">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4c2.2 0 4 1.8 4 4v3.5c0 3-1.5 6-3.5 8L16 21h-2l-1-4.5c0-.8-.7-1.5-1.5-1.5h-.1c-.8 0-1.5.7-1.5 1.5L9 21H7l-1.5-1.5C3.5 17.5 2 14.5 2 11.5V8c0-2.2 1.8-4 4-4 1.7 0 3.2 1.1 3.8 2.7.2.5 1 .5 1.2 0C11.8 5.1 13.3 4 17 4z"/></svg>
+                            </div>
+                        </div>
+
+                        <!-- Centered Lower-Third Content -->
+                        <div class="relative z-10 h-[calc(100%-2.75rem)] sm:h-[calc(100%-3.25rem)] flex flex-col items-center justify-end text-center px-4 sm:px-6 pb-5 sm:pb-7">
+                            <h2 class="text-lg sm:text-xl md:text-2xl font-normal tracking-tight text-white leading-tight mb-1.5 sm:mb-2">
+                                Dental Treatments
+                            </h2>
+                            <p class="text-[11px] sm:text-xs text-white/75 font-light leading-relaxed max-w-[220px] mb-4 sm:mb-5">
+                                Gentle check-ups, scaling, fillings, whitening, and restorative care tailored to you.
+                            </p>
+                            <span class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full bg-white/15 group-hover:bg-white/25 backdrop-blur-md border border-white/35 text-white text-[11px] sm:text-xs font-normal tracking-wide transition-all duration-300 shadow-lg">
+                                <span>Explore services</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- CARD 3: CLINIC LOCATIONS -->
+                    <article data-card-index="2" data-target-route="locations" class="orbit-card group cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?q=80&w=900&auto=format&fit=crop"
+                             onerror="this.onerror=null;this.src='https://placehold.co/680x980/35473e/e9eae6?text=Clinic+Locations';"
+                             alt="Puchong & Seri Kembangan Clinic Locations"
+                             class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none">
+                        <div class="editorial-card-scrim absolute inset-0 pointer-events-none"></div>
+
+                        <!-- Top Bar -->
+                        <div class="relative z-10 flex items-center justify-center pt-4 sm:pt-5 px-4 sm:px-5">
+                            <div class="flex items-center gap-1.5" aria-hidden="true">
+                                <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+                            </div>
+                            <div class="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white shadow-sm">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                        </div>
+
+                        <!-- Centered Lower-Third Content -->
+                        <div class="relative z-10 h-[calc(100%-2.75rem)] sm:h-[calc(100%-3.25rem)] flex flex-col items-center justify-end text-center px-4 sm:px-6 pb-5 sm:pb-7">
+                            <h2 class="text-lg sm:text-xl md:text-2xl font-normal tracking-tight text-white leading-tight mb-1.5 sm:mb-2">
+                                Clinic Locations
+                            </h2>
+                            <p class="text-[11px] sm:text-xs text-white/75 font-light leading-relaxed max-w-[220px] mb-4 sm:mb-5">
+                                Visit our branches in SetiaWalk Puchong and Seri Kembangan. View hours &amp; contacts.
+                            </p>
+                            <span class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full bg-white/15 group-hover:bg-white/25 backdrop-blur-md border border-white/35 text-white text-[11px] sm:text-xs font-normal tracking-wide transition-all duration-300 shadow-lg">
+                                <span>Visit the clinic</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- CARD 4: RATINGS -->
+                    <article data-card-index="3" data-target-route="ratings" class="orbit-card group cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=900&auto=format&fit=crop"
+                             onerror="this.onerror=null;this.src='https://placehold.co/680x980/4a3630/e9eae6?text=Patient+Ratings';"
+                             alt="5.0 Patient Ratings"
+                             class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none">
+                        <div class="editorial-card-scrim absolute inset-0 pointer-events-none"></div>
+
+                        <!-- Top Bar -->
+                        <div class="relative z-10 flex items-center justify-center pt-4 sm:pt-5 px-4 sm:px-5">
+                            <div class="flex items-center gap-1.5" aria-hidden="true">
+                                <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                            </div>
+                            <div class="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white shadow-sm">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            </div>
+                        </div>
+
+                        <!-- Centered Lower-Third Content -->
+                        <div class="relative z-10 h-[calc(100%-2.75rem)] sm:h-[calc(100%-3.25rem)] flex flex-col items-center justify-end text-center px-4 sm:px-6 pb-5 sm:pb-7">
+                            <h2 class="text-lg sm:text-xl md:text-2xl font-normal tracking-tight text-white leading-tight mb-1.5 sm:mb-2">
+                                Patient Ratings
+                            </h2>
+                            <p class="text-[11px] sm:text-xs text-white/75 font-light leading-relaxed max-w-[220px] mb-4 sm:mb-5">
+                                5.0 ★ Google reviews from families who trust our gentle, honest care.
+                            </p>
+                            <span class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full bg-white/15 group-hover:bg-white/25 backdrop-blur-md border border-white/35 text-white text-[11px] sm:text-xs font-normal tracking-wide transition-all duration-300 shadow-lg">
+                                <span>Read reviews</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- Desktop & Tablet Bottom-Left Pill Control (Anchored to stage bottom-left like reference) -->
+                    <button id="prev-card-btn-desktop" type="button" aria-label="Rotate to previous card" class="hidden md:inline-flex items-center gap-2.5 h-12 px-6 rounded-full border border-black/20 bg-white/80 hover:bg-brand-text hover:text-white hover:border-brand-text text-brand-text font-medium text-sm transition-all duration-200 shadow-sm active:scale-95 absolute bottom-1 left-0 z-30">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                        <span>Previous</span>
+                    </button>
+
+                    <!-- Desktop & Tablet Bottom-Right Pill Control (Anchored to stage bottom-right like reference) -->
+                    <button id="next-card-btn-desktop" type="button" aria-label="Rotate to next card" class="hidden md:inline-flex items-center gap-2.5 h-12 px-6 rounded-full bg-brand-accent hover:bg-brand-text text-white font-medium text-sm transition-all duration-200 shadow-sm active:scale-95 absolute bottom-1 right-0 z-30">
+                        <span>Next</span>
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+
+                <!-- Mobile Bottom-Left & Bottom-Right Pill Bar + Step Dots (Ensures 100% visibility with zero card overlap on narrow phones) -->
+                <div class="flex md:hidden items-center justify-between gap-2 w-full mt-5 px-1 relative z-30">
+                    <button id="prev-card-btn-mobile" type="button" aria-label="Rotate to previous card" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border border-black/20 bg-white/85 active:bg-brand-text active:text-white text-brand-text font-medium text-xs transition-all shadow-sm">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                        <span>Prev</span>
+                    </button>
+
+                    <!-- Compact Step Dots -->
+                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-panel/70 border border-black/5">
+                        <button type="button" data-step-dot="0" aria-label="Go to About Us card" class="carousel-dot w-6 h-1.5 rounded-full bg-brand-accent transition-all duration-300"></button>
+                        <button type="button" data-step-dot="1" aria-label="Go to Treatments card" class="carousel-dot w-1.5 h-1.5 rounded-full bg-black/20 transition-all duration-300"></button>
+                        <button type="button" data-step-dot="2" aria-label="Go to Clinic Locations card" class="carousel-dot w-1.5 h-1.5 rounded-full bg-black/20 transition-all duration-300"></button>
+                        <button type="button" data-step-dot="3" aria-label="Go to Ratings card" class="carousel-dot w-1.5 h-1.5 rounded-full bg-black/20 transition-all duration-300"></button>
+                    </div>
+
+                    <button id="next-card-btn-mobile" type="button" aria-label="Rotate to next card" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-brand-accent active:bg-brand-text text-white font-medium text-xs transition-all shadow-sm">
+                        <span>Next</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+
+                <!-- Subtle Centered Chapter Indicator below Stage on Desktop/Tablet -->
+                <div class="hidden md:flex items-center justify-center gap-3 mt-4">
+                    <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-panel/60 border border-black/5">
+                        <button type="button" data-step-dot="0" aria-label="Go to About Us card" class="carousel-dot-desktop w-7 h-1.5 rounded-full bg-brand-accent transition-all duration-300"></button>
+                        <button type="button" data-step-dot="1" aria-label="Go to Treatments card" class="carousel-dot-desktop w-1.5 h-1.5 rounded-full bg-black/20 hover:bg-black/40 transition-all duration-300"></button>
+                        <button type="button" data-step-dot="2" aria-label="Go to Clinic Locations card" class="carousel-dot-desktop w-1.5 h-1.5 rounded-full bg-black/20 hover:bg-black/40 transition-all duration-300"></button>
+                        <button type="button" data-step-dot="3" aria-label="Go to Ratings card" class="carousel-dot-desktop w-1.5 h-1.5 rounded-full bg-black/20 hover:bg-black/40 transition-all duration-300"></button>
+                    </div>
+                    <span id="carousel-counter" class="text-[11px] font-semibold tracking-[0.18em] text-brand-muted uppercase">
+                        01 / 04 — About us
+                    </span>
+                </div>
+            </section>
+        </div>
+
+        <!-- =====================================================================
+             VIEW 1: ABOUT US PAGE
+             ===================================================================== -->
+        <div id="view-about" class="page-view hidden pt-8 md:pt-12 pb-20">
+            <!-- Top Back & Chapter Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-10 border-b border-black/10">
+                <button type="button" data-route="home" class="route-btn inline-flex items-center gap-3 text-sm font-semibold text-brand-text hover:text-brand-accent transition-colors group">
+                    <span class="w-9 h-9 rounded-full border border-black/15 flex items-center justify-center bg-white/60 group-hover:border-brand-accent transition-colors">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    </span>
+                    Back to Overview
+                </button>
+                <div class="text-[10px] tracking-[0.2em] text-brand-muted uppercase font-semibold">
+                    Overview &nbsp;/&nbsp; <span class="text-brand-accent">01 — About Us</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 mb-12">
+                <span class="text-brand-accent text-sm font-medium">01 —</span>
+                <h1 class="text-3xl md:text-5xl font-medium text-brand-text tracking-tight">A real smile. A visible change.</h1>
+                <div class="flex-1"></div>
+                <span class="text-[10px] tracking-[0.2em] text-brand-muted uppercase font-semibold hidden md:block">Before &amp; After / Our Story</span>
+            </div>
+
+            <!-- Interactive Before/After Slider -->
+            <div class="relative w-full h-[300px] md:h-[480px] rounded-3xl overflow-hidden mb-16 border border-black/5 slider-container select-none shadow-sm">
+                <!-- After Image (Background) -->
+                <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?q=80&w=1200&auto=format&fit=crop" alt="Clinic Results After" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
+                
+                <!-- Before Image (Clipped with simulated 'before' color filter) -->
+                <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?q=80&w=1200&auto=format&fit=crop" alt="Clinic Results Before" class="absolute inset-0 w-full h-full object-cover pointer-events-none image-before" style="filter: sepia(40%) contrast(85%) brightness(90%);">
+                
+                <!-- Overlay Badges -->
+                <div class="absolute top-6 left-6 bg-black/80 backdrop-blur-md text-white text-[10px] tracking-[0.2em] px-4 py-2.5 rounded-md uppercase border border-white/10 shadow-lg pointer-events-none z-10">
+                    Before
+                </div>
+                <div class="absolute top-6 right-6 bg-white/90 backdrop-blur-md text-brand-text text-[10px] tracking-[0.2em] px-4 py-2.5 rounded-md uppercase border border-black/10 shadow-lg font-semibold pointer-events-none z-10">
+                    After
+                </div>
+
+                <!-- Range Input (Invisible but interactive) -->
+                <input type="range" min="0" max="100" value="50" aria-label="Percentage of before photo shown" class="image-slider absolute inset-0 w-full h-full z-20 m-0">
+                
+                <!-- Slider Divider Line -->
+                <div class="slider-line absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_10px_rgba(0,0,0,0.3)] pointer-events-none z-10 -ml-[1px]"></div>
+                
+                <!-- Slider Thumb Button -->
+                <div class="slider-button absolute top-1/2 -translate-y-1/2 -ml-5 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-xl pointer-events-none z-10 text-brand-text border border-black/5">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 16l-4-4 4-4 M14 16l4-4-4-4"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Text Content -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 mb-16 bg-white/60 backdrop-blur-lg rounded-3xl p-8 md:p-12 border border-white/70 shadow-sm">
+                <div class="md:col-span-5 text-3xl md:text-4xl font-medium text-brand-text leading-tight">
+                    Growing with the community for over 24 years.
+                </div>
+                <div class="md:col-span-7 flex flex-col space-y-6 text-[#4b514d] text-lg leading-relaxed font-normal">
+                    <p>
+                        <strong class="text-brand-text font-medium">Dr. Tee Hui Kien</strong> started Klinik Pergigian Tee in Jun-2000, at one of the shoplots in Jalan Bandar 1, Pusat Bandar Puchong. It was built on the foundation of genuine care and trust.
+                    </p>
+                    <p>
+                        After 12 years of hard work, the clinic was upgraded and moved to the 5th floor in SetiaWalk. We are proud to have been providing quality dental care to the Puchong community for more than 20 years.
+                    </p>
+                    <p>
+                        Continuing our legacy, after 24 years, our new clinic <strong class="text-brand-text font-medium">Klinik Pergigian Teecare</strong> in Seri Kembangan celebrated its official birthday on 13 Jun 2024. We are excited to extend our care to even more smiles.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Next Chapter Navigation -->
+            <div class="pt-10 border-t border-black/10 flex flex-wrap items-center justify-between gap-4">
+                <button type="button" data-route="home" class="route-btn text-sm font-medium text-brand-muted hover:text-brand-text transition-colors">← Back to Overview</button>
+                <button type="button" data-route="treatments" class="route-btn inline-flex items-center gap-3 px-6 py-3.5 rounded-xl bg-brand-text text-white hover:bg-brand-accent text-sm font-medium transition-colors">
+                    Next: Explore Treatments
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- =====================================================================
+             VIEW 2: TREATMENTS PAGE
+             ===================================================================== -->
+        <div id="view-treatments" class="page-view hidden pt-8 md:pt-12 pb-20">
+            <!-- Top Back & Chapter Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-10 border-b border-black/10">
+                <button type="button" data-route="home" class="route-btn inline-flex items-center gap-3 text-sm font-semibold text-brand-text hover:text-brand-accent transition-colors group">
+                    <span class="w-9 h-9 rounded-full border border-black/15 flex items-center justify-center bg-white/60 group-hover:border-brand-accent transition-colors">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    </span>
+                    Back to Overview
+                </button>
+                <div class="text-[10px] tracking-[0.2em] text-brand-muted uppercase font-semibold">
+                    Overview &nbsp;/&nbsp; <span class="text-brand-accent">02 — Treatments</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                <div class="flex items-center gap-4">
+                    <span class="text-brand-accent text-sm font-medium">02 —</span>
+                    <h1 class="text-3xl md:text-5xl font-medium text-brand-text tracking-tight">Your treatment.</h1>
+                </div>
+                <p class="text-sm text-brand-muted">Select any treatment card to view what to expect.</p>
+            </div>
+            
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+                <!-- Service 1 -->
+                <button type="button" data-service-key="consultation" class="service-detail-trigger text-left group block p-8 rounded-2xl bg-white/60 backdrop-blur-lg hover:bg-white/85 border border-white/70 hover:border-white shadow-sm transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-8 right-8 text-brand-text/20 group-hover:text-brand-accent transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-medium text-brand-text mb-3 group-hover:text-brand-accent transition-colors pr-8">Consultation</h3>
+                    <p class="text-[#525854] text-sm leading-relaxed">Comprehensive check-ups to ensure your oral health is perfectly on track.</p>
+                </button>
+                
+                <!-- Service 2 -->
+                <button type="button" data-service-key="scaling" class="service-detail-trigger text-left group block p-8 rounded-2xl bg-white/60 backdrop-blur-lg hover:bg-white/85 border border-white/70 hover:border-white shadow-sm transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-8 right-8 text-brand-text/20 group-hover:text-brand-accent transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-medium text-brand-text mb-3 group-hover:text-brand-accent transition-colors pr-8">Scaling &amp; Polishing</h3>
+                    <p class="text-[#525854] text-sm leading-relaxed">Professional deep cleaning for a fresh, bright, and healthy foundation.</p>
+                </button>
+
+                <!-- Service 3 -->
+                <button type="button" data-service-key="filling" class="service-detail-trigger text-left group block p-8 rounded-2xl bg-white/60 backdrop-blur-lg hover:bg-white/85 border border-white/70 hover:border-white shadow-sm transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-8 right-8 text-brand-text/20 group-hover:text-brand-accent transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-medium text-brand-text mb-3 group-hover:text-brand-accent transition-colors pr-8">Dental Filling</h3>
+                    <p class="text-[#525854] text-sm leading-relaxed">Expertly restoring the integrity, function, and shape of your tooth structure.</p>
+                </button>
+
+                <!-- Service 4 -->
+                <button type="button" data-service-key="extraction" class="service-detail-trigger text-left group block p-8 rounded-2xl bg-white/60 backdrop-blur-lg hover:bg-white/85 border border-white/70 hover:border-white shadow-sm transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-8 right-8 text-brand-text/20 group-hover:text-brand-accent transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-medium text-brand-text mb-3 group-hover:text-brand-accent transition-colors pr-8">Extraction</h3>
+                    <p class="text-[#525854] text-sm leading-relaxed">Safe, comfortable, and pain-managed tooth removal when necessary.</p>
+                </button>
+
+                <!-- Service 5 -->
+                <button type="button" data-service-key="minor-surgery" class="service-detail-trigger text-left group block p-8 rounded-2xl bg-white/60 backdrop-blur-lg hover:bg-white/85 border border-white/70 hover:border-white shadow-sm transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-8 right-8 text-brand-text/20 group-hover:text-brand-accent transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-medium text-brand-text mb-3 group-hover:text-brand-accent transition-colors pr-8">Minor Oral Surgery</h3>
+                    <p class="text-[#525854] text-sm leading-relaxed">Advanced surgical care for complex extractions and oral health needs.</p>
+                </button>
+
+                <!-- Service 6 -->
+                <button type="button" data-service-key="denture" class="service-detail-trigger text-left group block p-8 rounded-2xl bg-white/60 backdrop-blur-lg hover:bg-white/85 border border-white/70 hover:border-white shadow-sm transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-8 right-8 text-brand-text/20 group-hover:text-brand-accent transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-medium text-brand-text mb-3 group-hover:text-brand-accent transition-colors pr-8">Removable Denture</h3>
+                    <p class="text-[#525854] text-sm leading-relaxed">Custom-fitted prosthetic solutions to restore your smile and chewing ability.</p>
+                </button>
+
+                <!-- Service 7 -->
+                <button type="button" data-service-key="crown-bridge" class="service-detail-trigger text-left group block p-8 rounded-2xl bg-white/60 backdrop-blur-lg hover:bg-white/85 border border-white/70 hover:border-white shadow-sm transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-8 right-8 text-brand-text/20 group-hover:text-brand-accent transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-medium text-brand-text mb-3 group-hover:text-brand-accent transition-colors pr-8">Crown &amp; Bridge</h3>
+                    <p class="text-[#525854] text-sm leading-relaxed">Durable, natural-looking fixed restorations for damaged or missing teeth.</p>
+                </button>
+
+                <!-- Service 8 -->
+                <button type="button" data-service-key="root-canal" class="service-detail-trigger text-left group block p-8 rounded-2xl bg-white/60 backdrop-blur-lg hover:bg-white/85 border border-white/70 hover:border-white shadow-sm transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-8 right-8 text-brand-text/20 group-hover:text-brand-accent transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-medium text-brand-text mb-3 group-hover:text-brand-accent transition-colors pr-8">Root Canal Treatment</h3>
+                    <p class="text-[#525854] text-sm leading-relaxed">Saving and repairing severely infected or decayed teeth with gentle care.</p>
+                </button>
+
+                <!-- Service 9 -->
+                <button type="button" data-service-key="whitening" class="service-detail-trigger text-left group block p-8 rounded-2xl bg-white/60 backdrop-blur-lg hover:bg-white/85 border border-white/70 hover:border-white shadow-sm transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-8 right-8 text-brand-text/20 group-hover:text-brand-accent transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-medium text-brand-text mb-3 group-hover:text-brand-accent transition-colors pr-8">Tooth Whitening</h3>
+                    <p class="text-[#525854] text-sm leading-relaxed">Professional, safe bleaching treatments for a noticeably brighter smile.</p>
+                </button>
+
+                <!-- Service 10 -->
+                <button type="button" data-service-key="night-guard" class="service-detail-trigger text-left group block p-8 rounded-2xl bg-white/60 backdrop-blur-lg hover:bg-white/85 border border-white/70 hover:border-white shadow-sm transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-8 right-8 text-brand-text/20 group-hover:text-brand-accent transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-medium text-brand-text mb-3 group-hover:text-brand-accent transition-colors pr-8">Night Guard</h3>
+                    <p class="text-[#525854] text-sm leading-relaxed">Protective custom devices to safely prevent teeth grinding and jaw clenching.</p>
+                </button>
+
+                <!-- Service 11 -->
+                <button type="button" data-service-key="retainer" class="service-detail-trigger text-left group block p-8 rounded-2xl bg-white/60 backdrop-blur-lg hover:bg-white/85 border border-white/70 hover:border-white shadow-sm transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-8 right-8 text-brand-text/20 group-hover:text-brand-accent transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-medium text-brand-text mb-3 group-hover:text-brand-accent transition-colors pr-8">Retainer</h3>
+                    <p class="text-[#525854] text-sm leading-relaxed">Essential post-orthodontic care to maintain your beautifully aligned teeth.</p>
+                </button>
+            </div>
+
+            <!-- Next Chapter Navigation -->
+            <div class="pt-10 border-t border-black/10 flex flex-wrap items-center justify-between gap-4">
+                <button type="button" data-route="about" class="route-btn text-sm font-medium text-brand-muted hover:text-brand-text transition-colors">← Previous: About Us</button>
+                <button type="button" data-route="locations" class="route-btn inline-flex items-center gap-3 px-6 py-3.5 rounded-xl bg-brand-text text-white hover:bg-brand-accent text-sm font-medium transition-colors">
+                    Next: Clinic Locations
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- =====================================================================
+             VIEW 3: CLINIC LOCATIONS PAGE
+             ===================================================================== -->
+        <div id="view-locations" class="page-view hidden pt-8 md:pt-12 pb-20">
+            <!-- Top Back & Chapter Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-10 border-b border-black/10">
+                <button type="button" data-route="home" class="route-btn inline-flex items-center gap-3 text-sm font-semibold text-brand-text hover:text-brand-accent transition-colors group">
+                    <span class="w-9 h-9 rounded-full border border-black/15 flex items-center justify-center bg-white/60 group-hover:border-brand-accent transition-colors">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    </span>
+                    Back to Overview
+                </button>
+                <div class="text-[10px] tracking-[0.2em] text-brand-muted uppercase font-semibold">
+                    Overview &nbsp;/&nbsp; <span class="text-brand-accent">03 — Clinic Locations</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 mb-12">
+                <span class="text-brand-accent text-sm font-medium">03 —</span>
+                <h1 class="text-3xl md:text-5xl font-medium text-brand-text tracking-tight">Good to know. Locations &amp; times.</h1>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-16">
+                <!-- Location: Puchong -->
+                <div class="bg-white/60 backdrop-blur-lg rounded-3xl p-10 md:p-14 hover:bg-white/80 transition-colors border border-white/70 shadow-sm flex flex-col h-full">
+                    <div class="mb-10">
+                        <h3 class="text-2xl md:text-3xl font-semibold mb-3 text-brand-text tracking-tight">Klinik Pergigian Tee</h3>
+                        <p class="text-[#525854] text-lg">5th floor, SetiaWalk, Puchong, Selangor</p>
+                    </div>
+                    
+                    <div class="mb-12 space-y-4 text-brand-text">
+                        <a href="tel:+60189597888" class="flex items-center gap-4 text-xl hover:text-brand-accent transition-colors w-fit">
+                           <div class="w-10 h-10 rounded-full border border-black/10 flex items-center justify-center bg-white/70">
+                               <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                           </div>
+                           +6018-9597888
+                        </a>
+                    </div>
+
+                    <div class="mt-auto">
+                        <h4 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-muted mb-6">Operating Hours</h4>
+                        <ul class="space-y-4 text-[15px] text-brand-text">
+                            <li class="flex justify-between items-center border-b border-black/10 pb-3">
+                                <span class="font-medium">Monday - Saturday</span> 
+                                <span class="text-brand-muted">8:30 AM - 5:00 PM</span>
+                            </li>
+                            <li class="flex justify-between items-center pt-1">
+                                <span class="font-medium text-brand-accent">Sunday</span> 
+                                <span class="text-brand-accent/80 font-medium">Closed</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Location: Seri Kembangan -->
+                <div class="bg-white/60 backdrop-blur-lg rounded-3xl p-10 md:p-14 hover:bg-white/80 transition-colors border border-white/70 shadow-sm flex flex-col h-full">
+                    <div class="mb-10">
+                        <h3 class="text-2xl md:text-3xl font-semibold mb-3 text-brand-text tracking-tight">Klinik Pergigian Teecare</h3>
+                        <p class="text-[#525854] text-lg">Seri Kembangan, Selangor</p>
+                    </div>
+                    
+                    <div class="mb-12 space-y-4 text-brand-text">
+                        <a href="tel:+60189575888" class="flex items-center gap-4 text-xl hover:text-brand-accent transition-colors w-fit">
+                           <div class="w-10 h-10 rounded-full border border-black/10 flex items-center justify-center bg-white/70">
+                               <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                           </div>
+                           +6018-9575888
+                        </a>
+                    </div>
+
+                    <div class="mt-auto">
+                        <h4 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-muted mb-6">Operating Hours</h4>
+                        <ul class="space-y-4 text-[15px] text-brand-text">
+                            <li class="flex justify-between items-center border-b border-black/10 pb-3">
+                                <span class="font-medium">Monday - Thursday</span> 
+                                <span class="text-brand-muted">1:00 PM - 7:00 PM</span>
+                            </li>
+                            <li class="flex justify-between items-center border-b border-black/10 pb-3">
+                                <span class="font-medium">Friday</span> 
+                                <span class="text-brand-muted">5:30 PM - 8:30 PM</span>
+                            </li>
+                            <li class="flex justify-between items-center pt-1">
+                                <span class="font-medium">Saturday - Sunday</span> 
+                                <span class="text-brand-muted">9:30 AM - 8:30 PM</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Large Image Break -->
+            <div class="w-full h-[320px] md:h-[520px] rounded-3xl overflow-hidden border border-black/5 mb-16">
+                <img src="https://picsum.photos/1600/800?random=2" alt="WeiKien Clinic Interior" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Next Chapter Navigation -->
+            <div class="pt-10 border-t border-black/10 flex flex-wrap items-center justify-between gap-4">
+                <button type="button" data-route="treatments" class="route-btn text-sm font-medium text-brand-muted hover:text-brand-text transition-colors">← Previous: Treatments</button>
+                <button type="button" data-route="ratings" class="route-btn inline-flex items-center gap-3 px-6 py-3.5 rounded-xl bg-brand-text text-white hover:bg-brand-accent text-sm font-medium transition-colors">
+                    Next: Patient Ratings
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- =====================================================================
+             VIEW 4: RATINGS PAGE
+             ===================================================================== -->
+        <div id="view-ratings" class="page-view hidden pt-8 md:pt-12 pb-20">
+            <!-- Top Back & Chapter Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-10 border-b border-black/10">
+                <button type="button" data-route="home" class="route-btn inline-flex items-center gap-3 text-sm font-semibold text-brand-text hover:text-brand-accent transition-colors group">
+                    <span class="w-9 h-9 rounded-full border border-black/15 flex items-center justify-center bg-white/60 group-hover:border-brand-accent transition-colors">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    </span>
+                    Back to Overview
+                </button>
+                <div class="text-[10px] tracking-[0.2em] text-brand-muted uppercase font-semibold">
+                    Overview &nbsp;/&nbsp; <span class="text-brand-accent">04 — Ratings</span>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 mb-12">
+                <span class="text-brand-accent text-sm font-medium">04 —</span>
+                <h1 class="text-3xl md:text-5xl font-medium text-brand-text tracking-tight">What our patients say.</h1>
+                <div class="flex-1"></div>
+                <div class="flex items-center gap-2 text-brand-text font-semibold bg-white/70 px-4 py-2 rounded-full border border-black/5">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="text-brand-accent"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    5.0 Google Reviews
+                </div>
+            </div>
+
+            <!-- Reviews Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-16">
+                <!-- Review 1 -->
+                <div class="bg-white/60 backdrop-blur-lg p-8 rounded-2xl border border-white/70 shadow-sm flex flex-col justify-between">
+                    <div class="mb-6 flex gap-1 text-brand-accent">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p class="text-brand-text text-lg leading-relaxed mb-8 italic">"Dr. Tee is very professional and patient in explaining my tooth condition. The whole scaling process was painless and comfortable. Highly recommended!"</p>
+                    <div class="text-brand-muted font-medium text-sm">— Patient A.</div>
+                </div>
+                
+                <!-- Review 2 -->
+                <div class="bg-white/60 backdrop-blur-lg p-8 rounded-2xl border border-white/70 shadow-sm flex flex-col justify-between">
+                    <div class="mb-6 flex gap-1 text-brand-accent">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p class="text-brand-text text-lg leading-relaxed mb-8 italic">"Very friendly doctors and staff! They explained my treatment clearly. Environment is clean and cozy. Will definitely bring my family here."</p>
+                    <div class="text-brand-muted font-medium text-sm">— Patient B.</div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white/60 backdrop-blur-lg p-8 rounded-2xl border border-white/70 shadow-sm flex flex-col justify-between">
+                    <div class="mb-6 flex gap-1 text-brand-accent">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p class="text-brand-text text-lg leading-relaxed mb-8 italic">"Been coming here for years. They are gentle and don't push unnecessary treatments. Best dental clinic in Puchong!"</p>
+                    <div class="text-brand-muted font-medium text-sm">— Patient C.</div>
+                </div>
+            </div>
+
+            <!-- Next Chapter Navigation -->
+            <div class="pt-10 border-t border-black/10 flex flex-wrap items-center justify-between gap-4">
+                <button type="button" data-route="locations" class="route-btn text-sm font-medium text-brand-muted hover:text-brand-text transition-colors">← Previous: Clinic Locations</button>
+                <button type="button" data-route="home" class="route-btn inline-flex items-center gap-3 px-6 py-3.5 rounded-xl bg-brand-text text-white hover:bg-brand-accent text-sm font-medium transition-colors">
+                    Return to Overview
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- =====================================================================
+             PRESERVED FOOTER: LET'S TALK ABOUT YOUR SMILE
+             ===================================================================== -->
+        <footer class="py-24 bg-[#314238] rounded-[2rem] px-8 md:px-16 flex flex-col justify-between mb-8 overflow-hidden relative">
+            <div class="mb-16">
+                <div class="text-[10px] tracking-[0.2em] text-[#e0b7a6] font-semibold uppercase mb-6">Your next step</div>
+                <h2 class="text-5xl md:text-6xl lg:text-[72px] font-medium tracking-tight text-white leading-[1.1] mb-6">
+                    Let's talk about<br>your smile.
+                </h2>
+                <p class="text-[#a4b5aa] text-lg max-w-md leading-relaxed mb-10">
+                    A dental assessment is the best place to start. Bring your questions. We'll take it from there.
+                </p>
+                <button type="button" data-route="locations" class="route-btn inline-flex items-center gap-4 bg-[#e0b7a6] hover:bg-white text-[#314238] px-8 py-4 rounded-xl font-medium transition-colors">
+                    Find the clinic
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+
+            <!-- Clinic Info Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 pt-16 border-t border-white/10">
+                <!-- Clinic 1 -->
+                <div>
+                    <div class="flex items-start gap-4 mb-6">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-white mt-1 shrink-0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <div>
+                            <h4 class="text-white text-xl font-medium mb-3">Klinik Pergigian Tee</h4>
+                            <p class="text-[#a4b5aa] text-sm leading-relaxed mb-6">5th floor, SetiaWalk<br>Puchong, Selangor</p>
+                            
+                            <div class="flex items-start gap-4">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-white mt-1 shrink-0"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                <div>
+                                    <div class="text-[9px] tracking-[0.2em] text-[#e0b7a6] font-semibold uppercase mb-2">Monday — Saturday</div>
+                                    <div class="text-white font-medium">8:30 am – 5:00 pm</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clinic 2 -->
+                <div>
+                    <div class="flex items-start gap-4 mb-6">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-white mt-1 shrink-0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <div>
+                            <h4 class="text-white text-xl font-medium mb-3">Klinik Pergigian Teecare</h4>
+                            <p class="text-[#a4b5aa] text-sm leading-relaxed mb-6">Seri Kembangan<br>Selangor</p>
+                            
+                            <div class="flex flex-col gap-4">
+                                <div class="flex items-start gap-4">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-white mt-1 shrink-0"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                    <div>
+                                        <div class="text-[9px] tracking-[0.2em] text-[#e0b7a6] font-semibold uppercase mb-2">Mon — Thu</div>
+                                        <div class="text-white font-medium">1:00 pm – 7:00 pm</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4 ml-9">
+                                    <div>
+                                        <div class="text-[9px] tracking-[0.2em] text-[#e0b7a6] font-semibold uppercase mb-2">Friday</div>
+                                        <div class="text-white font-medium">5:30 pm – 8:30 pm</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4 ml-9">
+                                    <div>
+                                        <div class="text-[9px] tracking-[0.2em] text-[#e0b7a6] font-semibold uppercase mb-2">Sat — Sun</div>
+                                        <div class="text-white font-medium">9:30 am – 8:30 pm</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Smile Icon (Bottom Right) -->
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-[#455c4e] absolute bottom-8 right-8 pointer-events-none hidden md:block">
+                <path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>
+            </svg>
+        </footer>
+
+    </main>
+
+    <!-- Treatment Info Modal (for individual treatment cards inside Treatments page) -->
+    <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/35 backdrop-blur-md">
+        <div class="bg-[#e9eae6]/85 backdrop-blur-2xl border border-white/70 rounded-3xl max-w-lg w-full p-8 md:p-10 shadow-2xl relative">
+            <button id="close-service-modal" type="button" aria-label="Close treatment details" class="absolute top-6 right-6 w-10 h-10 rounded-full border border-black/15 flex items-center justify-center text-brand-text hover:bg-brand-accent hover:text-white hover:border-brand-accent transition-colors">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div class="text-[10px] tracking-[0.2em] text-brand-accent font-semibold uppercase mb-3">Treatment Overview</div>
+            <h3 id="modal-service-title" class="text-2xl md:text-3xl font-medium text-brand-text mb-4">Consultation</h3>
+            <p id="modal-service-desc" class="text-brand-muted leading-relaxed mb-6"></p>
+            <div class="p-4 rounded-2xl bg-brand-panel/60 border border-black/5 mb-8">
+                <div class="text-[10px] tracking-[0.2em] text-brand-muted font-semibold uppercase mb-1">What to expect</div>
+                <p id="modal-service-expect" class="text-sm text-brand-text leading-relaxed"></p>
+            </div>
+            <div class="flex flex-wrap items-center justify-end gap-3">
+                <button id="modal-close-secondary" type="button" class="px-5 py-3 rounded-xl border border-black/15 text-sm font-medium text-brand-text hover:bg-black/5 transition-colors">Close</button>
+                <button id="modal-visit-clinic" type="button" class="px-6 py-3 rounded-xl bg-brand-accent hover:bg-brand-text text-white text-sm font-medium transition-colors">View Clinic Hours</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // =========================================================================
+            // 1. MULTILINGUAL LOADING SCREEN (Orange Background + #e9eae6 Text)
+            // =========================================================================
+            const loadingScreen = document.getElementById('loading-screen');
+            const loadingText = document.getElementById('loading-text');
+            const greetings = ['Welcome.', 'Selamat Datang.', 'வரவேற்பு.', '您好.'];
+            let greetingIndex = 0;
+
+            if (loadingScreen && loadingText) {
+                const cycleInterval = setInterval(() => {
+                    greetingIndex = (greetingIndex + 1) % greetings.length;
+                    loadingText.textContent = greetings[greetingIndex];
+                }, 150);
+
+                setTimeout(() => {
+                    loadingScreen.classList.add('slide-up');
+                    document.body.classList.remove('overflow-hidden');
+
+                    setTimeout(() => {
+                        clearInterval(cycleInterval);
+                        loadingScreen.remove();
+                    }, 160);
+                }, 1000);
+            } else {
+                document.body.classList.remove('overflow-hidden');
+            }
+
+            // =========================================================================
+            // 2. SINGLE-FILE MULTI-PAGE NAVIGATION ROUTER
+            // =========================================================================
+            const views = {
+                home: document.getElementById('view-home'),
+                about: document.getElementById('view-about'),
+                treatments: document.getElementById('view-treatments'),
+                locations: document.getElementById('view-locations'),
+                ratings: document.getElementById('view-ratings')
+            };
+
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            let isMenuOpen = false;
+
+            const closeMobileMenu = () => {
+                if (mobileMenu && mobileBtn && isMenuOpen) {
+                    mobileMenu.classList.add('translate-x-full');
+                    isMenuOpen = false;
+                    mobileBtn.innerHTML = '<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+                }
+            };
+
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    isMenuOpen = !isMenuOpen;
+                    if (isMenuOpen) {
+                        mobileMenu.classList.remove('translate-x-full');
+                        mobileBtn.innerHTML = '<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+                    } else {
+                        closeMobileMenu();
+                    }
+                });
+            }
+
+            const updateActiveNavStyling = (route) => {
+                const allNavLinks = document.querySelectorAll('.nav-link');
+                allNavLinks.forEach(link => {
+                    const linkRoute = link.getAttribute('data-route');
+                    const isActive = linkRoute === route;
+                    if (link.classList.contains('mobile-link')) {
+                        link.classList.toggle('text-brand-accent', isActive);
+                        link.classList.toggle('text-brand-muted', !isActive);
+                    } else {
+                        link.classList.toggle('text-brand-accent', isActive);
+                        link.classList.toggle('border-brand-accent', isActive);
+                        link.classList.toggle('text-brand-muted', !isActive);
+                        link.classList.toggle('border-transparent', !isActive);
+                    }
+                });
+            };
+
+            const navigateTo = (routeName, pushHistory = true) => {
+                const target = views[routeName] ? routeName : 'home';
+
+                Object.entries(views).forEach(([key, el]) => {
+                    if (!el) return;
+                    if (key === target) {
+                        el.classList.remove('hidden');
+                        el.classList.remove('page-view');
+                        void el.offsetWidth;
+                        el.classList.add('page-view');
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                });
+
+                updateActiveNavStyling(target);
+                closeMobileMenu();
+
+                if (pushHistory) {
+                    const hashValue = target === 'home' ? '#/' : `#/${target}`;
+                    if (window.location.hash !== hashValue) {
+                        history.pushState({ route: target }, '', hashValue);
+                    }
+                }
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                if (target === 'home') {
+                    requestAnimationFrame(renderUShapedArcCarousel);
+                }
+            };
+
+            document.querySelectorAll('.route-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetRoute = btn.getAttribute('data-route');
+                    if (targetRoute) {
+                        navigateTo(targetRoute, true);
+                    }
+                });
+            });
+
+            const syncRouteFromHash = () => {
+                const cleanHash = window.location.hash.replace(/^#\/?/, '').trim();
+                const validRoute = views[cleanHash] ? cleanHash : 'home';
+                navigateTo(validRoute, false);
+            };
+            window.addEventListener('hashchange', syncRouteFromHash);
+
+            // =========================================================================
+            // 3. U-SHAPED 3-CARD ARC CAROUSEL (MATCHING REFERENCE LAYOUT PRINCIPLE)
+            // =========================================================================
+            const orbitCards = Array.from(document.querySelectorAll('.orbit-card'));
+            const carouselCounter = document.getElementById('carousel-counter');
+            const mobileDots = Array.from(document.querySelectorAll('.carousel-dot'));
+            const desktopDots = Array.from(document.querySelectorAll('.carousel-dot-desktop'));
+            const prevDesktopBtn = document.getElementById('prev-card-btn-desktop');
+            const nextDesktopBtn = document.getElementById('next-card-btn-desktop');
+            const prevMobileBtn = document.getElementById('prev-card-btn-mobile');
+            const nextMobileBtn = document.getElementById('next-card-btn-mobile');
+            const orbitStage = document.getElementById('orbit-stage');
+            const arcConnectorPath = document.getElementById('arc-connector-path');
+
+            const cardLabels = [
+                '01 / 04 — About us',
+                '02 / 04 — Treatments',
+                '03 / 04 — Clinic Locations',
+                '04 / 04 — Ratings'
+            ];
+
+            let currentStep = 0;
+
+            const getActiveCardIndex = () => {
+                return ((currentStep % 4) + 4) % 4;
+            };
+
+            const renderUShapedArcCarousel = () => {
+                const vw = window.innerWidth;
+                const stageWidth = orbitStage ? orbitStage.clientWidth : vw;
+
+                // Responsive parameters tuned for Mobile, Tablet, and Desktop so all 3 cards stay visible without clipping
+                let spreadX, centerOffsetY, sideOffsetY, sideScale, tiltAngle;
+
+                if (vw < 480) {
+                    // Narrow mobile phones (320px - 479px): tilted flank cards peek cleanly on upper shoulders
+                    spreadX = Math.min(stageWidth * 0.34, 128);
+                    centerOffsetY = 26;
+                    sideOffsetY = -56;
+                    sideScale = 0.56;
+                    tiltAngle = 28;
+                } else if (vw < 768) {
+                    // Large mobile / small tablet (480px - 767px)
+                    spreadX = Math.min(stageWidth * 0.35, 185);
+                    centerOffsetY = 32;
+                    sideOffsetY = -66;
+                    sideScale = 0.64;
+                    tiltAngle = 31;
+                } else if (vw < 1024) {
+                    // Tablet (768px - 1023px)
+                    spreadX = Math.min(stageWidth * 0.36, 285);
+                    centerOffsetY = 38;
+                    sideOffsetY = -78;
+                    sideScale = 0.72;
+                    tiltAngle = 34;
+                } else {
+                    // Desktop (>= 1024px)
+                    spreadX = Math.min(stageWidth * 0.36, 395);
+                    centerOffsetY = 44;
+                    sideOffsetY = -92;
+                    sideScale = 0.78;
+                    tiltAngle = 37;
+                }
+
+                // Update SVG smile-shaped dash-dot arc path to match card positions across all viewports
+                if (arcConnectorPath) {
+                    const leftAnchorX = vw < 768 ? 160 : 155;
+                    const rightAnchorX = vw < 768 ? 840 : 845;
+                    const anchorY = vw < 768 ? 205 : 210;
+                    const controlY = vw < 768 ? 360 : 385;
+                    arcConnectorPath.setAttribute('d', `M ${leftAnchorX} ${anchorY} Q 500 ${controlY} ${rightAnchorX} ${anchorY}`);
+                }
+
+                const activeIdx = getActiveCardIndex();
+
+                orbitCards.forEach((card, index) => {
+                    // Circular angle: 0° = Front Center, -90° = Left Shoulder, +90° = Right Shoulder, 180° = Hidden Back
+                    const angleDeg = (index - currentStep) * 90;
+                    const rad = (angleDeg * Math.PI) / 180;
+                    const sinVal = Math.sin(rad); // -1 left, 0 center, +1 right
+                    const cosVal = Math.cos(rad); // +1 center, 0 sides, -1 back
+
+                    // Horizontal position along the U-shaped smile arc
+                    const x = sinVal * spreadX;
+
+                    // Vertical U-curve: center card sits lower (+centerOffsetY), left & right cards rise higher (sideOffsetY)
+                    // Using (1 - cosVal) creates an upward-curving parabola/arc
+                    const arcLift = Math.max(0, 1 - cosVal);
+                    const y = centerOffsetY + arcLift * (sideOffsetY - centerOffsetY);
+
+                    // Outward/upward tilt: left card tilts clockwise (+tiltAngle), right card tilts counter-clockwise (-tiltAngle)
+                    const rotateDeg = -sinVal * tiltAngle;
+
+                    // Scale: center card = 1.0, side cards = sideScale
+                    const scale = cosVal >= 0
+                        ? sideScale + cosVal * (1 - sideScale)
+                        : sideScale + cosVal * 0.22;
+
+                    // Opacity: front & both side cards are crisp; 4th card fades out smoothly behind the arc so it never overlaps the centered headline
+                    let opacity = 1;
+                    if (cosVal < 0) {
+                        opacity = Math.max(0, 1 + cosVal * 2.4);
+                    } else {
+                        opacity = 0.94 + cosVal * 0.06;
+                    }
+
+                    const zIndex = cosVal > 0.5 ? 30 : cosVal >= -0.1 ? 18 : 5;
+
+                    card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${rotateDeg.toFixed(2)}deg)`;
+                    card.style.opacity = opacity.toFixed(2);
+                    card.style.zIndex = String(zIndex);
+                    card.style.pointerEvents = opacity < 0.2 ? 'none' : 'auto';
+
+                    const isFront = index === activeIdx;
+                    card.style.borderColor = isFront ? 'rgba(255, 255, 255, 0.96)' : 'rgba(255, 255, 255, 0.78)';
+                });
+
+                if (carouselCounter) {
+                    carouselCounter.textContent = cardLabels[activeIdx];
+                }
+
+                mobileDots.forEach((dot, idx) => {
+                    const isDotActive = idx === activeIdx;
+                    dot.classList.toggle('w-6', isDotActive);
+                    dot.classList.toggle('bg-brand-accent', isDotActive);
+                    dot.classList.toggle('w-1.5', !isDotActive);
+                    dot.classList.toggle('bg-black/20', !isDotActive);
+                });
+
+                desktopDots.forEach((dot, idx) => {
+                    const isDotActive = idx === activeIdx;
+                    dot.classList.toggle('w-7', isDotActive);
+                    dot.classList.toggle('bg-brand-accent', isDotActive);
+                    dot.classList.toggle('w-1.5', !isDotActive);
+                    dot.classList.toggle('bg-black/20', !isDotActive);
+                });
+            };
+
+            const rotateNext = () => {
+                currentStep += 1;
+                renderUShapedArcCarousel();
+            };
+
+            const rotatePrev = () => {
+                currentStep -= 1;
+                renderUShapedArcCarousel();
+            };
+
+            if (nextDesktopBtn) nextDesktopBtn.addEventListener('click', rotateNext);
+            if (prevDesktopBtn) prevDesktopBtn.addEventListener('click', rotatePrev);
+            if (nextMobileBtn) nextMobileBtn.addEventListener('click', rotateNext);
+            if (prevMobileBtn) prevMobileBtn.addEventListener('click', rotatePrev);
+
+            const jumpToIndex = (targetIndex) => {
+                const activeIdx = getActiveCardIndex();
+                let diff = targetIndex - activeIdx;
+                if (diff > 2) diff -= 4;
+                if (diff < -2) diff += 4;
+                currentStep += diff;
+                renderUShapedArcCarousel();
+            };
+
+            mobileDots.forEach((dot, targetIndex) => {
+                dot.addEventListener('click', () => jumpToIndex(targetIndex));
+            });
+
+            desktopDots.forEach((dot, targetIndex) => {
+                dot.addEventListener('click', () => jumpToIndex(targetIndex));
+            });
+
+            // Clicking front center card opens its dedicated page; clicking left/right tilted card rotates it into center
+            orbitCards.forEach((card, index) => {
+                card.addEventListener('click', () => {
+                    const activeIdx = getActiveCardIndex();
+                    if (index === activeIdx) {
+                        const targetRoute = card.getAttribute('data-target-route');
+                        if (targetRoute) {
+                            navigateTo(targetRoute, true);
+                        }
+                    } else {
+                        jumpToIndex(index);
+                    }
+                });
+            });
+
+            // Touch swipe support on the arc stage
+            if (orbitStage) {
+                let touchStartX = 0;
+                orbitStage.addEventListener('touchstart', (e) => {
+                    if (e.touches.length === 1) {
+                        touchStartX = e.touches[0].clientX;
+                    }
+                }, { passive: true });
+
+                orbitStage.addEventListener('touchend', (e) => {
+                    if (e.changedTouches.length === 1) {
+                        const deltaX = e.changedTouches[0].clientX - touchStartX;
+                        if (Math.abs(deltaX) > 38) {
+                            if (deltaX < 0) {
+                                rotateNext();
+                            } else {
+                                rotatePrev();
+                            }
+                        }
+                    }
+                }, { passive: true });
+            }
+
+            // Keyboard left/right arrow rotation when on Overview
+            document.addEventListener('keydown', (e) => {
+                const isHomeVisible = views.home && !views.home.classList.contains('hidden');
+                const isModalOpen = serviceModal && !serviceModal.classList.contains('hidden');
+                if (!isHomeVisible || isModalOpen) return;
+
+                if (e.key === 'ArrowRight') {
+                    rotateNext();
+                } else if (e.key === 'ArrowLeft') {
+                    rotatePrev();
+                }
+            });
+
+            window.addEventListener('resize', renderUShapedArcCarousel, { passive: true });
+
+            // =========================================================================
+            // 4. INTERACTIVE BEFORE/AFTER SLIDER (ABOUT US PAGE)
+            // =========================================================================
+            const slider = document.querySelector('.image-slider');
+            const sliderContainer = document.querySelector('.slider-container');
+
+            if (slider && sliderContainer) {
+                slider.addEventListener('input', (e) => {
+                    sliderContainer.style.setProperty('--position', `${e.target.value}%`);
+                });
+            }
+
+            // =========================================================================
+            // 5. TREATMENT DETAILS MODAL (TREATMENTS PAGE)
+            // =========================================================================
+            const serviceDetailsData = {
+                consultation: {
+                    title: 'Consultation',
+                    desc: 'Comprehensive dental check-ups and oral health evaluations tailored to your individual needs and comfort.',
+                    expect: 'A gentle examination of your teeth, gums, and bite, followed by clear, honest explanations and a personalized care plan with no unnecessary procedures.'
+                },
+                scaling: {
+                    title: 'Scaling & Polishing',
+                    desc: 'Professional ultrasonic deep cleaning and stain polishing for a fresh, bright, and healthy foundation.',
+                    expect: 'Removal of plaque and tartar buildup along the gumline followed by smooth polishing to leave your teeth clean and refreshed.'
+                },
+                filling: {
+                    title: 'Dental Filling',
+                    desc: 'Tooth-colored composite restorations designed to repair cavities and restore natural tooth strength.',
+                    expect: 'Careful preparation of the affected area and shade-matched bonding so your restored tooth blends seamlessly with your natural smile.'
+                },
+                extraction: {
+                    title: 'Extraction',
+                    desc: 'Safe, gentle, and pain-managed tooth removal when a tooth cannot be preserved.',
+                    expect: 'Thorough local numbing for comfort, calm step-by-step guidance during the visit, and clear aftercare instructions for smooth healing.'
+                },
+                'minor-surgery': {
+                    title: 'Minor Oral Surgery',
+                    desc: 'Precise surgical dental care including impacted wisdom tooth removal and minor soft-tissue procedures.',
+                    expect: 'Detailed pre-procedure assessment, gentle surgical technique, and attentive follow-up support throughout your recovery.'
+                },
+                denture: {
+                    title: 'Removable Denture',
+                    desc: 'Custom-crafted partial or full dentures designed for natural aesthetics, comfort, and confident chewing.',
+                    expect: 'Accurate impressions and careful bite fittings over dedicated visits to ensure a secure, comfortable everyday fit.'
+                },
+                'crown-bridge': {
+                    title: 'Crown & Bridge',
+                    desc: 'Durable, natural-looking fixed restorations to protect weakened teeth or replace missing ones.',
+                    expect: 'Custom shade matching and precision shaping so your crown or bridge looks, feels, and functions like your own natural teeth.'
+                },
+                'root-canal': {
+                    title: 'Root Canal Treatment',
+                    desc: 'Restorative endodontic care to relieve toothache and save severely infected or decayed natural teeth.',
+                    expect: 'Gentle cleaning and sealing of the inner tooth canals under local anesthesia, preserving your natural tooth structure.'
+                },
+                whitening: {
+                    title: 'Tooth Whitening',
+                    desc: 'Safe, dentist-supervised brightening treatments to lift stains and enhance your natural tooth shade.',
+                    expect: 'Pre-whitening assessment to ensure healthy enamel and gums, followed by controlled brightening for a naturally luminous result.'
+                },
+                'night-guard': {
+                    title: 'Night Guard',
+                    desc: 'Custom-molded protective occlusal splints to guard against nighttime teeth grinding and jaw tension.',
+                    expect: 'A slim, comfortable custom fit taken from your dental impression to protect enamel wear while you sleep.'
+                },
+                retainer: {
+                    title: 'Retainer',
+                    desc: 'Custom clear or wire retainers to keep your teeth aligned following orthodontic treatment.',
+                    expect: 'Precision fitting and care guidance to help maintain your straight smile effortlessly over time.'
+                }
+            };
+
+            const serviceModal = document.getElementById('service-modal');
+            const modalTitle = document.getElementById('modal-service-title');
+            const modalDesc = document.getElementById('modal-service-desc');
+            const modalExpect = document.getElementById('modal-service-expect');
+            const closeModalBtn = document.getElementById('close-service-modal');
+            const closeModalSecondary = document.getElementById('modal-close-secondary');
+            const modalVisitClinic = document.getElementById('modal-visit-clinic');
+
+            const closeServiceModal = () => {
+                if (serviceModal) {
+                    serviceModal.classList.add('hidden');
+                    serviceModal.classList.remove('flex');
+                }
+            };
+
+            document.querySelectorAll('.service-detail-trigger').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.getAttribute('data-service-key');
+                    const info = serviceDetailsData[key];
+                    if (info && serviceModal && modalTitle && modalDesc && modalExpect) {
+                        modalTitle.textContent = info.title;
+                        modalDesc.textContent = info.desc;
+                        modalExpect.textContent = info.expect;
+                        serviceModal.classList.remove('hidden');
+                        serviceModal.classList.add('flex');
+                    }
+                });
+            });
+
+            if (closeModalBtn) closeModalBtn.addEventListener('click', closeServiceModal);
+            if (closeModalSecondary) closeModalSecondary.addEventListener('click', closeServiceModal);
+            if (serviceModal) {
+                serviceModal.addEventListener('click', (e) => {
+                    if (e.target === serviceModal) closeServiceModal();
+                });
+            }
+            if (modalVisitClinic) {
+                modalVisitClinic.addEventListener('click', () => {
+                    closeServiceModal();
+                    navigateTo('locations', true);
+                });
+            }
+
+            // Initialize initial view and U-shaped arc carousel positions
+            syncRouteFromHash();
+            renderUShapedArcCarousel();
+        });
+    </script>
+</body>
+</html>
